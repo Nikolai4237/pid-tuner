@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PID Tuner: Мастер настройки</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Экран 1: Ввод параметров -->
+        <div id="screen-input" class="screen active">
+            <h2>Параметры контура</h2>
+            <p>Заполни, чтобы советы были в твоих единицах</p>
+
+            <div class="form-group">
+                <label>Название контура (для журнала)</label>
+                <input type="text" id="process-name" placeholder="Напр. Давление в линии 4" value="Давление в линии 4">
+            </div>
+
+            <div class="form-group">
+                <label>Регулируемая величина / Единицы</label>
+                <select id="unit-select">
+                    <option value="°C">°C — температура</option>
+                    <option value="°F">°F — температура</option>
+                    <option value="bar">bar — давление</option>
+                    <option value="kPa">kPa — давление</option>
+                    <option value="psi">psi — давление</option>
+                    <option value="%">% — уровень</option>
+                    <option value="м³/ч">м³/ч — расход</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>Минимум шкалы</label>
+                    <input type="number" id="min-scale" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Максимум шкалы</label>
+                    <input type="number" id="max-scale" value="10">
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="startTuning()">Начать настройку</button>
+        </div>
+
+        <!-- Экран 2: Карточки -->
+        <div id="screen-tuning" class="screen hidden">
+            <div class="header">
+                <h2 id="current-process-title">Контур</h2>
+                <span class="badge" id="current-unit-badge">bar</span>
+            </div>
+
+            <div class="stage-selector">
+                <button class="tab-btn active" data-stage="P" onclick="switchStage('P', this)">Только P</button>
+                <button class="tab-btn" data-stage="I" onclick="switchStage('I', this)">Добавляем I</button>
+            </div>
+
+            <button class="btn btn-secondary" onclick="numericInput()">🔢 Ввести числа с тренда</button>
+
+            <div id="cards-container" class="cards-grid"></div>
+
+            <button class="btn btn-secondary" onclick="showScreen('screen-log')">📖 Журнал проб</button>
+        </div>
+
+        <!-- Экран 3: Совет -->
+        <div id="screen-advice" class="screen hidden">
+            <div class="back-btn" onclick="goBackToCards()">← Назад к трендам</div>
+            <h2>Совет по настройке</h2>
+            <div id="advice-content"></div>
+            <button class="btn btn-success" onclick="saveTrialAndBack()">Зафиксировать пробу и продолжить</button>
+        </div>
+
+        <!-- Экран 4: Журнал -->
+        <div id="screen-log" class="screen hidden">
+            <div class="back-btn" onclick="showScreen('screen-tuning')">← К настройке</div>
+            <h2>Журнал проб</h2>
+            <ul id="log-list"></ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
