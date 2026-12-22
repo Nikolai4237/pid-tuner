@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
+<rect width="200" height="100" fill="#fff"/>
+<line x1="20" y1="10" x2="20" y2="90" stroke="#999"/>
+<line x1="20" y1="90" x2="195" y2="90" stroke="#999"/>
+<line x1="20" y1="40" x2="195" y2="40" stroke="#d9534f" stroke-dasharray="4 3"/>
+<path d="M20,88 C70,80 110,65 150,55 C170,51 185,48 195,46" fill="none" stroke="#007bff" stroke-width="2.5"/>
+</svg>
